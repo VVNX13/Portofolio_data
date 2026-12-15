@@ -5,10 +5,39 @@
   const nav = document.getElementById("site-nav");
   const navToggle = document.querySelector(".nav-toggle");
 
-  /* ---------- Sticky header border ---------- */
-  const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 8);
+  /* ---------- Sticky header, scroll progress and active nav ---------- */
+  const progressBar = document.getElementById("scroll-progress-bar");
+  const navLinks = [...document.querySelectorAll('#site-nav a[href^="#"]')];
+  const sections = navLinks
+    .map((link) => document.getElementById(link.getAttribute("href").slice(1)))
+    .filter(Boolean);
+
+  const updateProgress = () => {
+    if (!progressBar) return;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    progressBar.style.transform = `scaleX(${ratio})`;
+  };
+
+  const updateActiveNav = () => {
+    const mark = window.scrollY + Math.min(window.innerHeight * 0.35, 260);
+    let current = null;
+    sections.forEach((section) => {
+      if (section.offsetTop <= mark) current = section;
+    });
+    navLinks.forEach((link) => {
+      link.classList.toggle("is-active", current && link.getAttribute("href") === `#${current.id}`);
+    });
+  };
+
+  const onScroll = () => {
+    header.classList.toggle("is-scrolled", window.scrollY > 8);
+    updateProgress();
+    updateActiveNav();
+  };
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
 
   /* ---------- Mobile navigation ---------- */
   if (navToggle && nav) {
@@ -38,6 +67,7 @@
   const filterButtons = [...document.querySelectorAll(".filter")];
   const cards = [...document.querySelectorAll(".project-card")];
   const emptyState = document.getElementById("filter-empty");
+  const projectCount = document.getElementById("project-count");
 
   filterButtons.forEach((button) => {
     button.addEventListener("click", () => {
@@ -56,6 +86,7 @@
       });
 
       if (emptyState) emptyState.hidden = visible !== 0;
+      if (projectCount) projectCount.textContent = `${visible} of ${cards.length} projects`;
     });
   });
 
@@ -256,6 +287,32 @@
         ["Notebook", `${GH}/blob/main/projects/07-anatomy-of-a-bestseller/notebook.ipynb`],
       ],
     },
+    bi: {
+      title: "E-commerce BI & Data Warehouse",
+      category: "Data warehouse · Business intelligence · 2025",
+      cover: "assets/img/cover-bi.svg",
+      summary:
+        "A TheLook e-commerce case study combining analytical SQL in Google BigQuery with a star schema and a Pentaho Kettle ETL design for sales, growth and customer reporting.",
+      stats: [
+        ["1 + 3", "fact table + dimensions"],
+        ["4", "analysis questions"],
+        ["Pentaho", "Kettle ETL"],
+      ],
+      problem:
+        "The analyst layer needed one clean warehouse and SQL that answered sales, growth and customer questions instead of a pile of one-off queries.",
+      approach: [
+        "Defined business questions around revenue trends, category growth, customer segmentation and a query-ready warehouse layer.",
+        "Wrote analytical SQL in BigQuery with CTEs, window functions, multi-table joins and segmentation filters.",
+        "Designed a star schema at order-line grain: fact_sales plus dim_customer, dim_time and dim_product; documented the Pentaho Kettle ETL steps.",
+      ],
+      results: [
+        "The star schema keeps the fact at order-line grain so revenue can be sliced by customer, time and product without re-deriving business rules each time.",
+        "Documented metric definitions and repeatable ETL steps so the same numbers mean the same thing across reports.",
+        "The public folder is a case-study write-up; source queries and Kettle transformation files are not redistributed there.",
+      ],
+      tools: ["SQL", "Google BigQuery", "Pentaho Kettle", "Star Schema", "BI reporting"],
+      links: [["Project folder", `${GH}/tree/main/projects/08-ecommerce-bi-datawarehouse`]],
+    },
   };
 
   /* ---------- Case-study dialog ---------- */
@@ -362,24 +419,4 @@
     if (projects[hashId]) openProject(hashId, false);
   }
 
-  /* ---------- Subtle reveal on scroll ---------- */
-  const revealTargets = document.querySelectorAll(
-    ".project-card, .timeline-item, .cert-card, .facts-card, .about-copy, .contact-card"
-  );
-
-  if ("IntersectionObserver" in window && revealTargets.length) {
-    revealTargets.forEach((el) => el.classList.add("reveal"));
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
-    );
-    revealTargets.forEach((el) => observer.observe(el));
-  }
 })();

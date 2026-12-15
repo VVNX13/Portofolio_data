@@ -5,6 +5,29 @@
   const nav = document.getElementById("site-nav");
   const navToggle = document.querySelector(".nav-toggle");
 
+  /* ---------- Refresh starts at the top; deep links keep working ---------- */
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+
+  const jumpToTop = () => {
+    const root = document.documentElement;
+    const previous = root.style.scrollBehavior;
+    root.style.scrollBehavior = "auto";
+    window.scrollTo(0, 0);
+    root.style.scrollBehavior = previous;
+  };
+
+  const navigationEntry = performance.getEntriesByType("navigation")[0];
+  const isReload = navigationEntry && navigationEntry.type === "reload";
+
+  if (isReload) {
+    if (location.hash && !location.hash.startsWith("#project-")) {
+      history.replaceState(null, "", window.location.pathname + window.location.search);
+    }
+    jumpToTop();
+    requestAnimationFrame(jumpToTop);
+    window.addEventListener("load", jumpToTop, { once: true });
+  }
+
   /* ---------- Sticky header, scroll progress and active nav ---------- */
   const progressBar = document.getElementById("scroll-progress-bar");
   const navLinks = [...document.querySelectorAll('#site-nav a[href^="#"]')];

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="Forecasting workflow: audit, chronological split, 12-origin validation, models, evaluation and dashboard">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d1b2a"/>
+      <stop offset="1" stop-color="#071018"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="88%" cy="12%" r="65%">
+      <stop offset="0" stop-color="#38bdf8" stop-opacity="0.26"/>
+      <stop offset="1" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M 44 0 L 0 0 0 44" fill="none" stroke="#ffffff" stroke-opacity="0.055" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <rect width="1600" height="900" fill="url(#grid)"/>
+  <rect width="1600" height="900" fill="url(#glow)"/>
+  <text x="80" y="104" font-family="'DM Sans', Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="4" fill="#38bdf8">RESEARCH DESIGN · THESIS IN PROGRESS</text>
+  <text x="80" y="180" font-family="'DM Serif Display', Georgia, serif" font-size="58" fill="#ffffff">Forecasting a corporate SHL portfolio</text>
+  <text x="80" y="226" font-family="'DM Sans', Arial, sans-serif" font-size="23" fill="#ffffff" fill-opacity="0.58">Leakage-safe comparison of ARIMA, Prophet, XGBoost and a naive baseline — plus a NiceGUI monitoring prototype.</text>
+
+  <g font-family="'DM Sans', Arial, sans-serif">
+    <g>
+      <rect x="80" y="300" width="275" height="165" rx="18" fill="#ffffff" fill-opacity="0.055" stroke="#38bdf8" stroke-opacity="0.28"/>
+      <text x="105" y="342" font-size="14" letter-spacing="2" fill="#38bdf8" font-weight="700">01 · AUDIT</text>
+      <text x="105" y="386" font-size="27" fill="#ffffff">Reconcile portfolio</text>
+      <text x="105" y="420" font-size="17" fill="#ffffff" fill-opacity="0.58">39 worksheets · 32 agreements</text>
+      <text x="105" y="446" font-size="17" fill="#ffffff" fill-opacity="0.58">1,539 daily observations</text>
+    </g>
+    <g>
+      <rect x="407" y="300" width="275" height="165" rx="18" fill="#ffffff" fill-opacity="0.055" stroke="#38bdf8" stroke-opacity="0.28"/>
+      <text x="432" y="342" font-size="14" letter-spacing="2" fill="#38bdf8" font-weight="700">02 · SPLIT</text>
+      <text x="432" y="386" font-size="27" fill="#ffffff">Chronological holdout</text>
+      <text x="432" y="420" font-size="17" fill="#ffffff" fill-opacity="0.58">Development period</text>
+      <text x="432" y="446" font-size="17" fill="#ffffff" fill-opacity="0.58">+ locked final 90 days</text>
+    </g>
+    <g>
+      <rect x="734" y="300" width="275" height="165" rx="18" fill="#ffffff" fill-opacity="0.055" stroke="#38bdf8" stroke-opacity="0.28"/>
+      <text x="759" y="342" font-size="14" letter-spacing="2" fill="#38bdf8" font-weight="700">03 · VALIDATE</text>
+      <text x="759" y="386" font-size="27" fill="#ffffff">12-origin CV</text>
+      <text x="759" y="420" font-size="17" fill="#ffffff" fill-opacity="0.58">12 × 30-day blocks</text>
+      <text x="759" y="446" font-size="17" fill="#ffffff" fill-opacity="0.58">No test leakage</text>
+    </g>
+    <g>
+      <rect x="1061" y="300" width="275" height="165" rx="18" fill="#ffffff" fill-opacity="0.055" stroke="#38bdf8" stroke-opacity="0.28"/>
+      <text x="1086" y="342" font-size="14" letter-spacing="2" fill="#38bdf8" font-weight="700">04 · BENCHMARK</text>
+      <text x="1086" y="386" font-size="27" fill="#ffffff">3 models + naive</text>
+      <text x="1086" y="420" font-size="17" fill="#ffffff" fill-opacity="0.58">ARIMA · Prophet · XGBoost</text>
+      <text x="1086" y="446" font-size="17" fill="#ffffff" fill-opacity="0.58">MAE · RMSE · MAPE · coverage</text>
+    </g>
+    <g>
+      <rect x="1388" y="300" width="132" height="165" rx="18" fill="#38bdf8" fill-opacity="0.12" stroke="#38bdf8" stroke-opacity="0.45"/>
+      <text x="1414" y="342" font-size="14" letter-spacing="2" fill="#38bdf8" font-weight="700">05 · USE</text>
+      <text x="1414" y="390" font-size="24" fill="#ffffff">NiceGUI</text>
+      <text x="1414" y="420" font-size="24" fill="#ffffff">dashboard</text>
+      <text x="1414" y="446" font-size="15" fill="#ffffff" fill-opacity="0.58">4 views</text>
+    </g>
+  </g>
+
+  <g stroke="#38bdf8" stroke-opacity="0.5" stroke-width="2" fill="none">
+    <path d="M355 382 H407"/><path d="M682 382 H734"/><path d="M1009 382 H1061"/><path d="M1336 382 H1388"/>
+  </g>
+  <g fill="#38bdf8">
+    <path d="M407 382 l-10 -6 v12 z"/><path d="M734 382 l-10 -6 v12 z"/><path d="M1061 382 l-10 -6 v12 z"/><path d="M1388 382 l-10 -6 v12 z"/>
+  </g>
+
+  <g font-family="'DM Sans', Arial, sans-serif">
+    <rect x="80" y="548" width="1440" height="1" fill="#ffffff" fill-opacity="0.12"/>
+    <text x="80" y="612" font-size="20" fill="#ffffff" fill-opacity="0.5">EVALUATION LENS</text>
+    <text x="80" y="652" font-size="24" fill="#ffffff" fill-opacity="0.84">MAE · RMSE · MAPE · gain over naive · 80% interval coverage · Ljung–Box · test/CV error ratio</text>
+    <text x="80" y="700" font-size="20" fill="#ffffff" fill-opacity="0.5">DATA PRIVACY</text>
+    <text x="80" y="740" font-size="24" fill="#ffffff" fill-opacity="0.84">Raw company data, entity names and portfolio values stay private. This diagram is the public methodology view.</text>
+  </g>
+  <text x="1520" y="834" text-anchor="end" font-family="'DM Sans', Arial, sans-serif" font-size="16" fill="#ffffff" fill-opacity="0.35">DEVANO B. W. MEDHO</text>
+</svg>

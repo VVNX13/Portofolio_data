@@ -33,7 +33,7 @@ This repository is a growing collection of my projects — deep learning, comput
 | 05 | **Amazon India Review Sentiment** | 1,465 bundled product rows unpacked into 20,473 reviews; VADER sentiment and category-level complaint drivers. **59.7% positive · 12.3% negative** | Python · VADER · NLTK · Plotly | [Case study](projects/05-amazon-sentiment-analysis/) · [Notebook](projects/05-amazon-sentiment-analysis/notebook.ipynb) |
 | 06 | **Loan Approval Prediction** | Data mining course project: Logistic Regression, Random Forest, K-Means/PCA risk segments and a Streamlit dashboard. **82.0% 5-fold CV accuracy** | scikit-learn · Streamlit · PCA | [Case study](projects/06-loan-approval-prediction/) · [Notebook](projects/06-loan-approval-prediction/notebook.ipynb) |
 | 07 | **Anatomy of a Bestseller** | EDA of 210 bestselling books (2023–2025): dominant genre, author concentration and page-count distribution. **Median: 36 pages** | pandas · Matplotlib · Seaborn | [Case study](projects/07-anatomy-of-a-bestseller/) · [Notebook](projects/07-anatomy-of-a-bestseller/notebook.ipynb) |
-| 08 | **E-commerce BI & Data Warehouse** | TheLook e-commerce case study: analytical SQL in BigQuery, a star schema (`fact_sales` + 3 dimensions) and a Pentaho Kettle ETL design. | SQL · BigQuery · Pentaho Kettle · Star Schema | [Case study](projects/08-ecommerce-bi-datawarehouse/) |
+| 08 | **SHL Portfolio Monitoring — Power BI** | Anonymized Power BI monitoring dashboard: multi-fact constellation model (3 fact tables · 4 dimensions), 31 DAX measures, two report pages (Monitoring, Detail PK), and validation checks for duplicate keys/unmatched PKs. **Rp1.59T demo exposure** | Power BI · DAX · Power Query · Data Modeling | [Case study](projects/08-powerbi-portfolio-monitoring/) |
 
 ## Repository map
 
@@ -50,7 +50,7 @@ This repository is a growing collection of my projects — deep learning, comput
 │   ├── 05-amazon-sentiment-analysis/
 │   ├── 06-loan-approval-prediction/
 │   ├── 07-anatomy-of-a-bestseller/
-│   └── 08-ecommerce-bi-datawarehouse/
+│   └── 08-powerbi-portfolio-monitoring/
 └── README.md
 ```
 
@@ -65,6 +65,7 @@ The portfolio website is plain HTML/CSS/JavaScript in [`docs/`](docs/) and is pu
 ## Notes on data and privacy
 
 - The shareholder-loan thesis uses confidential company data. Only the methodology, anonymised workflow and aggregate evaluation design are public; raw worksheets and entity names are not included.
+- The Power BI portfolio-monitoring project uses an anonymized demo dataset with entity labels such as PT A–PT E; raw company data and source files are not redistributed.
 - The MRI project uses a public brain-tumour benchmark dataset and is for academic research only — it is not a clinical diagnostic tool.
 - The Amazon, loan-approval and bestseller notebooks include their source datasets or document the public source in the project README.
 

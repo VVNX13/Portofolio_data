@@ -311,30 +311,30 @@
       ],
     },
     bi: {
-      title: "E-commerce BI & Data Warehouse",
-      category: "Data warehouse · Business intelligence · 2025",
+      title: "SHL Portfolio Monitoring Dashboard — Power BI",
+      category: "Power BI · Data modeling · 2026",
       cover: "assets/img/cover-bi.svg",
       summary:
-        "A TheLook e-commerce case study combining analytical SQL in Google BigQuery with a star schema and a Pentaho Kettle ETL design for sales, growth and customer reporting.",
+        "A Power BI dashboard for an anonymized shareholder-loan portfolio, built on a multi-fact constellation model: 3 fact tables, 4 dimensions, 31 DAX measures, two report pages, and validation checks.",
       stats: [
-        ["1 + 3", "fact table + dimensions"],
-        ["4", "analysis questions"],
-        ["Pentaho", "Kettle ETL"],
+        ["Rp1.59T", "demo exposure"],
+        ["3 facts · 4 dims", "constellation model"],
+        ["31", "DAX measures"],
       ],
       problem:
-        "The analyst layer needed one clean warehouse and SQL that answered sales, growth and customer questions instead of a pile of one-off queries.",
+        "Treasury needed one view of exposure, outstanding principal and interest, repayment progress, and the status of every credit agreement (PK) without forcing transaction events, monthly snapshots, and per-PK summaries into a single grain.",
       approach: [
-        "Defined business questions around revenue trends, category growth, customer segmentation and a query-ready warehouse layer.",
-        "Wrote analytical SQL in BigQuery with CTEs, window functions, multi-table joins and segmentation filters.",
-        "Designed a star schema at order-line grain: fact_sales plus dim_customer, dim_time and dim_product; documented the Pentaho Kettle ETL steps.",
+        "Designed a multi-fact model: Fact Transactions (128 rows), Fact Monthly (165 rows), and Fact PK Summary (32 rows), sharing Dim Entity, Dim PK, Dim Date, and DimTanggal.",
+        "Wrote 31 DAX measures for exposure, pencairan, paid and outstanding principal/interest, repayment ratios, trends, and snapshot context using CALCULATE, ALL/REMOVEFILTERS, DIVIDE, variables, and time-intelligence logic.",
+        "Built two report pages — Monitoring and Detail PK — with KPI cards, entity/status filters, charts, a per-PK table, and validation checks for duplicates and unmatched PKs.",
       ],
       results: [
-        "The star schema keeps the fact at order-line grain so revenue can be sliced by customer, time and product without re-deriving business rules each time.",
-        "Documented metric definitions and repeatable ETL steps so the same numbers mean the same thing across reports.",
-        "The public folder is a case-study write-up; source queries and Kettle transformation files are not redistributed there.",
+        "Monitoring page: Rp1.59T total exposure, Rp2.18T total pencairan, Rp1.44T outstanding principal, and Rp98.32bn outstanding interest across 32 PK (22 Tidak Lunas / 10 Lunas) in the anonymized May 2026 demo snapshot.",
+        "Detail PK page reconciles principal, interest, % paid, and Jumlah Outstanding per agreement; validation checks flag duplicate keys and unmatched PKs instead of silently dropping rows.",
+        "Public screenshots use anonymized demo labels; raw company data and source files are not redistributed.",
       ],
-      tools: ["SQL", "Google BigQuery", "Pentaho Kettle", "Star Schema", "BI reporting"],
-      links: [["Project folder", `${GH}/tree/main/projects/08-ecommerce-bi-datawarehouse`]],
+      tools: ["Power BI", "DAX", "Power Query", "Data Modeling", "Excel"],
+      links: [["Project folder", `${GH}/tree/main/projects/08-powerbi-portfolio-monitoring`]],
     },
   };
 

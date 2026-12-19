@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 780" width="1400" height="780">
+  <defs>
+    <style>
+      .title { font: 400 46px Georgia, 'Times New Roman', serif; fill: #15251e; }
+      .sub { font: 400 19px 'Segoe UI', Arial, sans-serif; fill: #8f3d20; }
+      .boxTitle { font: 400 27px Georgia, 'Times New Roman', serif; fill: #15251e; }
+      .factTitle { font: 400 27px Georgia, 'Times New Roman', serif; fill: #f5f0e5; }
+      .small { font: 400 14px 'Segoe UI', Arial, sans-serif; fill: #5c6a61; }
+      .factSmall { font: 400 13px 'Segoe UI', Arial, sans-serif; fill: rgba(245,240,229,.82); }
+      .note { font: 600 12px 'Segoe UI', Arial, sans-serif; letter-spacing: 1.2px; fill: #5c6a61; }
+    </style>
+  </defs>
+  <rect width="1400" height="780" fill="#f5f0e5"/>
+  <text x="60" y="58" class="note">DATA MODEL · ANONYMIZED DEMO</text>
+  <text x="60" y="112" class="title">Multi-fact constellation model</text>
+  <text x="62" y="146" class="sub">3 fact tables · 4 dimensions · shared entity, PK, and time keys</text>
+  <line x1="60" y1="172" x2="1340" y2="172" stroke="#15251e" stroke-opacity=".2"/>
+
+  <!-- relationship lines behind boxes -->
+  <g stroke="#b65430" stroke-width="1.8" opacity=".55" fill="none">
+    <path d="M410 220 C370 260, 330 285, 290 330"/>
+    <path d="M410 220 C430 260, 520 280, 620 330"/>
+    <path d="M410 220 C560 250, 780 280, 1050 330"/>
+    <path d="M800 220 C690 255, 560 285, 430 330" stroke-dasharray="6 6"/>
+    <path d="M800 220 C930 260, 1100 285, 1140 330"/>
+    <path d="M410 560 C370 530, 330 500, 290 450"/>
+    <path d="M410 560 C470 525, 580 490, 650 450"/>
+    <path d="M800 560 C740 520, 640 490, 560 450" stroke-dasharray="6 6"/>
+    <path d="M800 560 C930 520, 1110 490, 1160 450" stroke-dasharray="6 6"/>
+  </g>
+
+  <!-- dims -->
+  <g>
+    <rect x="260" y="130" width="300" height="90" rx="12" fill="#fbf8f0" stroke="#15251e" stroke-width="1.2"/>
+    <text x="282" y="169" class="boxTitle">Dim Entity</text>
+    <text x="282" y="194" class="small">entity · entity_name</text>
+  </g>
+  <g>
+    <rect x="800" y="130" width="300" height="90" rx="12" fill="#fbf8f0" stroke="#15251e" stroke-width="1.2"/>
+    <text x="822" y="169" class="boxTitle">Dim PK</text>
+    <text x="822" y="194" class="small">pk_key · entity · pk</text>
+  </g>
+  <g>
+    <rect x="260" y="560" width="300" height="90" rx="12" fill="#fbf8f0" stroke="#15251e" stroke-width="1.2"/>
+    <text x="282" y="599" class="boxTitle">Dim Date</text>
+    <text x="282" y="624" class="small">date · year · quarter · month</text>
+  </g>
+  <g>
+    <rect x="800" y="560" width="300" height="90" rx="12" fill="#fbf8f0" stroke="#15251e" stroke-width="1.2"/>
+    <text x="822" y="599" class="boxTitle">DimTanggal</text>
+    <text x="822" y="624" class="small">periode · Tahun · Bulan</text>
+  </g>
+
+  <!-- facts -->
+  <g>
+    <rect x="70" y="330" width="380" height="120" rx="14" fill="#0f3b2d"/>
+    <text x="92" y="365" class="factTitle">Fact Transactions</text>
+    <text x="92" y="389" class="factSmall">128 rows · drawdown &amp; repayment events</text>
+    <text x="92" y="411" class="factSmall">tgl_cair · nom_cair · tgl_lunas</text>
+    <text x="92" y="431" class="factSmall">nom_lunas · tenor_hari</text>
+  </g>
+  <g>
+    <rect x="510" y="330" width="380" height="120" rx="14" fill="#0f3b2d"/>
+    <text x="532" y="365" class="factTitle">Fact Monthly</text>
+    <text x="532" y="389" class="factSmall">165 rows · monthly portfolio snapshots</text>
+    <text x="532" y="411" class="factSmall">date · entity · outstanding_pokok</text>
+    <text x="532" y="431" class="factSmall">outstanding_bunga · total_exposure</text>
+  </g>
+  <g>
+    <rect x="950" y="330" width="380" height="120" rx="14" fill="#0f3b2d"/>
+    <text x="972" y="365" class="factTitle">Fact PK Summary</text>
+    <text x="972" y="389" class="factSmall">32 rows · one row per credit agreement</text>
+    <text x="972" y="411" class="factSmall">pk_key · pokok_pinjaman · pembayaran_pokok</text>
+    <text x="972" y="431" class="factSmall">outstanding_pokok · Status PK</text>
+  </g>
+
+  <text x="60" y="730" class="note">NOT A SINGLE-FACT STAR SCHEMA: EACH FACT TABLE HAS A DIFFERENT GRAIN</text>
+  <text x="1340" y="730" text-anchor="end" class="note">2 report pages · 31 DAX measures · validation checks</text>
+</svg>

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-label="DATA WAREHOUSE / BUSINESS INTELLIGENCE cover: star schema, 1 fact table and 3 dimensions">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-label="POWER BI / PORTFOLIO MONITORING cover: Rp1.59T total exposure, 3 fact tables and 4 dimensions">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#0b2a22"/>
@@ -18,12 +18,12 @@
   <rect width="1200" height="720" fill="url(#glow)"/>
   <circle cx="1010" cy="120" r="180" fill="none" stroke="#e3ae55" stroke-opacity="0.18" stroke-width="1"/>
   <circle cx="1010" cy="120" r="250" fill="none" stroke="#e3ae55" stroke-opacity="0.10" stroke-width="1"/>
-  <text x="70" y="100" font-family="'DM Sans', Arial, sans-serif" font-size="22" letter-spacing="3" fill="#e3ae55" font-weight="700">DATA WAREHOUSE / BI</text>
+  <text x="70" y="100" font-family="'DM Sans', Arial, sans-serif" font-size="22" letter-spacing="3" fill="#e3ae55" font-weight="700">POWER BI / PORTFOLIO MONITORING</text>
   <text x="1130" y="105" text-anchor="end" font-family="'Instrument Serif', Georgia, serif" font-size="64" fill="#ffffff" fill-opacity="0.13">08</text>
-  <text x="70" y="330" font-family="'Instrument Serif', Georgia, serif" font-size="144" fill="#ffffff" letter-spacing="-3">Star schema</text>
-  <text x="76" y="405" font-family="'DM Sans', Arial, sans-serif" font-size="36" fill="#ffffff" fill-opacity="0.86" font-weight="500">1 fact table · 3 dimensions</text>
+  <text x="70" y="330" font-family="'Instrument Serif', Georgia, serif" font-size="144" fill="#ffffff" letter-spacing="-3">Rp1.59T</text>
+  <text x="76" y="405" font-family="'DM Sans', Arial, sans-serif" font-size="36" fill="#ffffff" fill-opacity="0.86" font-weight="500">total exposure · 3 facts · 4 dims</text>
   <rect x="76" y="468" width="86" height="5" rx="2.5" fill="#e3ae55"/>
-  <text x="76" y="540" font-family="'DM Sans', Arial, sans-serif" font-size="26" fill="#ffffff" fill-opacity="0.64">BigQuery SQL · Pentaho Kettle ETL · BI reporting</text>
+  <text x="76" y="540" font-family="'DM Sans', Arial, sans-serif" font-size="26" fill="#ffffff" fill-opacity="0.64">31 DAX measures · 2 report pages · validation checks</text>
   <g opacity="0.8">
     <rect x="76" y="640" width="120" height="4" rx="2" fill="#e3ae55"/>
     <rect x="212" y="640" width="62" height="4" rx="2" fill="#e3ae55" opacity="0.55"/>

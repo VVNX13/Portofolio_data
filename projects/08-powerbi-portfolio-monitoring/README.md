@@ -35,7 +35,7 @@ They share four dimensions:
 - **Dim Date** — daily calendar table with year, quarter, month, and `year_month` attributes.
 - **DimTanggal** — monthly reporting-period table (`periode`, `Tahun`, `Bulan`, `TahunBulan`).
 
-![Multi-fact constellation model](assets/model-constellation.svg)
+![Multi-fact constellation model](assets/model-constellation.svg?v=2)
 
 **Why a constellation, not a star:** a single fact table would force transaction events, monthly snapshots, and per-PK summary amounts into one row and distort the grain. The three facts stay separate; `Dim Entity` and `Dim PK` are conformed dimensions, while the two date tables support daily and monthly time intelligence. Some PK relationships are intentionally inactive for role-playing/filter contexts and are handled in measures rather than being forced into one active path.
 

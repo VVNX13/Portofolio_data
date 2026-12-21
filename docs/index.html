@@ -137,7 +137,7 @@
       <div class="container">
         <div class="section-head">
           <h2>Selected work.</h2>
-          <p>Eight projects, each with a clear question and an evaluation you can inspect. Open a case study for the method and the numbers.</p>
+          <p>Eight projects, each with a clear question and an evaluation you can inspect. Open a case study for the method and numbers — or try an interactive demo where available.</p>
         </div>
 
         <div class="work-toolbar">
@@ -164,6 +164,7 @@
                 <div class="tag-row" aria-label="Stack"><span>Python</span><span>TensorFlow/Keras</span><span>DenseNet121</span><span>Grad-CAM</span></div>
                 <div class="card-actions">
                   <button class="text-link" type="button" data-open="mri">Case study <span aria-hidden="true">↗</span></button>
+                  <button class="text-link text-link-demo" type="button" data-open="mri" data-demo="true">Try Grad-CAM <span aria-hidden="true">↗</span></button>
                   <a class="text-link text-link-muted" href="https://github.com/VVNX13/Portofolio_data/tree/main/projects/01-mri-tumor-classification" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
                 </div>
               </div>
@@ -259,6 +260,7 @@
                 <div class="tag-row"><span>scikit-learn</span><span>Streamlit</span><span>K-Means</span></div>
                 <div class="card-actions">
                   <button class="text-link" type="button" data-open="loan">Case study <span aria-hidden="true">↗</span></button>
+                  <button class="text-link text-link-demo" type="button" data-open="loan" data-demo="true">Try calculator <span aria-hidden="true">↗</span></button>
                   <a class="text-link text-link-muted" href="https://github.com/VVNX13/Portofolio_data/tree/main/projects/06-loan-approval-prediction" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
                 </div>
               </div>
@@ -297,6 +299,7 @@
                 <div class="tag-row"><span>Power BI</span><span>DAX</span><span>Power Query</span><span>Data Modeling</span><span>Excel</span></div>
                 <div class="card-actions">
                   <button class="text-link" type="button" data-open="bi">Case study <span aria-hidden="true">↗</span></button>
+                  <button class="text-link text-link-demo" type="button" data-open="bi" data-demo="true">View dashboard <span aria-hidden="true">↗</span></button>
                   <a class="text-link text-link-muted" href="https://github.com/VVNX13/Portofolio_data/tree/main/projects/08-powerbi-portfolio-monitoring" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
                 </div>
               </div>
@@ -461,6 +464,13 @@
         <h2 id="dialog-title"></h2>
         <p class="dialog-summary" id="dialog-summary"></p>
         <div class="dialog-stats" id="dialog-stats"></div>
+        <div class="dialog-demo" id="dialog-demo" hidden>
+          <div class="demo-topline">
+            <span class="demo-kicker">Interactive demo</span>
+            <span class="demo-hint" id="demo-hint"></span>
+          </div>
+          <div id="demo-stage"></div>
+        </div>
         <div class="dialog-grid">
           <div class="dialog-block dialog-block--wide">
             <h3>Problem</h3>
@@ -484,6 +494,7 @@
     </div>
   </dialog>
 
+  <script src="assets/js/demos.js" defer></script>
   <script src="assets/js/main.js" defer></script>
 </body>
 </html>

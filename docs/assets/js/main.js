@@ -135,7 +135,7 @@
         "Evaluated accuracy, macro precision/recall/F1, ROC-AUC, per-class recall and Grad-CAM; benchmarked inference latency and parameter count.",
       ],
       results: [
-        "DenseNet121 reached 91.16% test accuracy and 0.9793 ROC-AUC; critical false negatives (tumour predicted as notumour) fell from 53 to 27 — a 49% reduction.",
+        "DenseNet121 reached 91.16% test accuracy and 0.9793 ROC-AUC; critical false negatives (tumour predicted as no tumour) fell from 53 to 27 — a 49% reduction.",
         "Pituitary recall reached 0.9925. The model trades 0.51 pp accuracy and 7× inference latency for safer tumour detection.",
         "Built a NiceGUI + Apache ECharts dashboard with an interactive confusion matrix, ROC/recall views, Grad-CAM inspection for correct and misclassified cases, and a live single-image prediction demo.",
       ],
@@ -350,6 +350,9 @@
   const dialogResults = document.getElementById("dialog-results");
   const dialogTools = document.getElementById("dialog-tools");
   const dialogLinks = document.getElementById("dialog-links");
+  const dialogDemo = document.getElementById("dialog-demo");
+  const demoStage = document.getElementById("demo-stage");
+  const demoHint = document.getElementById("demo-hint");
 
   const makeList = (target, items) => {
     target.replaceChildren(
@@ -387,6 +390,16 @@
     makeList(dialogApproach, project.approach);
     makeList(dialogResults, project.results);
 
+    if (dialogDemo && demoStage) {
+      const hasDemo = window.PortfolioDemos && window.PortfolioDemos.has(id);
+      dialogDemo.hidden = !hasDemo;
+      demoStage.replaceChildren();
+      if (hasDemo) {
+        window.PortfolioDemos.mount(id, demoStage);
+        if (demoHint) demoHint.textContent = window.PortfolioDemos.hint(id) || "Runs in your browser · no data leaves this page";
+      }
+    }
+
     dialogTools.replaceChildren(
       ...project.tools.map((tool) => {
         const span = document.createElement("span");
@@ -423,7 +436,12 @@
 
   if (dialog) {
     document.querySelectorAll("[data-open]").forEach((button) => {
-      button.addEventListener("click", () => openProject(button.dataset.open));
+      button.addEventListener("click", () => {
+        openProject(button.dataset.open);
+        if (button.hasAttribute("data-demo") && dialogDemo) {
+          window.setTimeout(() => dialogDemo.scrollIntoView({ block: "start", behavior: "smooth" }), 80);
+        }
+      });
     });
 
     dialog.querySelectorAll("[data-close]").forEach((button) => {

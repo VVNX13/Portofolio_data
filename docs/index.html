@@ -67,32 +67,57 @@
 
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <h1 id="hero-title">I make messy<br>data <span class="hero-accent">hold up.</span></h1>
-          <p class="hero-lead">I'm <strong>Devano Bentara Wadja Medho</strong>, an Information Systems senior at Telkom University and a BNSP-certified Associate Data Scientist. I work across computer vision, forecasting, and business intelligence, and I show the evidence behind the result.</p>
+      <div class="container hero-shell">
+        <button class="hero-art hero-art-left" type="button" data-open="mri" aria-label="Open the Brain Tumour MRI Classification case study">
+          <span class="hero-art-frame">
+            <img src="assets/img/demo/mri/glioma-overlay.png" alt="Grad-CAM overlay on a held-out glioma MRI scan." width="636" height="632">
+          </span>
+          <span class="hero-art-caption"><span>Grad-CAM · glioma</span><span aria-hidden="true">↗</span></span>
+        </button>
+
+        <button class="hero-art hero-art-right" type="button" data-open="bi" aria-label="Open the SHL Portfolio Monitoring Power BI case study">
+          <span class="hero-art-frame">
+            <img src="assets/img/demo/powerbi/monitoring.png" alt="Anonymized SHL portfolio monitoring dashboard in Power BI." width="1600" height="1331">
+          </span>
+          <span class="hero-art-caption"><span>SHL · Power BI</span><span aria-hidden="true">↗</span></span>
+        </button>
+
+        <div class="hero-center">
+          <h1 id="hero-title"><span class="hero-line">I build models</span><br><span class="hero-line">that <span class="hero-accent">hold up.</span></span></h1>
+          <p class="hero-lead">I'm <strong>Devano Bentara Wadja Medho</strong>, an Information Systems senior at Telkom University and a BNSP-certified Associate Data Scientist. I work across computer vision, forecasting, and business intelligence, and I show the numbers behind the work.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#work">Read the work <span aria-hidden="true">↓</span></a>
+            <a class="btn btn-primary" href="#work">See selected work <span aria-hidden="true">↓</span></a>
             <a class="btn btn-ghost" href="assets/docs/Devano_Bentara_CV.pdf" target="_blank" rel="noreferrer">Download CV <span aria-hidden="true">↗</span></a>
           </div>
-          <p class="hero-status"><span class="status-dot" aria-hidden="true"></span><span class="status-copy"><span>Teaching Data Warehouse &amp; BI at Telkom University</span><span>Open to data science internships · Jan to Jun 2027</span></span></p>
+          <p class="hero-status"><span class="status-dot" aria-hidden="true"></span><span class="status-copy"><span>Currently teaching Data Warehouse &amp; BI at Telkom University</span><span>Open to data science internships</span></span></p>
         </div>
 
-        <figure class="hero-figure" aria-label="Selected evidence">
-          <div class="hero-figure-frame">
-            <img id="hero-evidence-image" src="assets/img/demo/mri/glioma-overlay.png" alt="Grad-CAM overlay on a held-out glioma MRI scan from the DenseNet121 classifier." width="636" height="632">
-          </div>
-          <div class="hero-figure-meta">
-            <div class="evidence-tabs" role="tablist" aria-label="Selected evidence">
-              <button class="evidence-tab is-active" type="button" role="tab" id="tab-mri" aria-selected="true" aria-controls="hero-evidence-panel" data-evidence="mri">MRI · Grad-CAM</button>
-              <button class="evidence-tab" type="button" role="tab" id="tab-bi" aria-selected="false" aria-controls="hero-evidence-panel" data-evidence="bi" tabindex="-1">Power BI · SHL</button>
-            </div>
-            <div id="hero-evidence-panel" role="tabpanel" aria-labelledby="tab-mri">
-              <p class="hero-evidence-caption" id="hero-evidence-caption" aria-live="polite">Held-out glioma case: Grad-CAM overlay from the 91.16%-accurate DenseNet121. Critical false negatives fell from 53 to 27.</p>
-              <button class="text-link" type="button" data-open="mri" id="hero-evidence-link">Open MRI case study <span aria-hidden="true">↗</span></button>
-            </div>
-          </div>
-        </figure>
+        <div class="proof-strip" aria-label="Selected evidence: open a case study">
+          <button class="proof-item" type="button" data-open="mri" aria-label="Open the MRI case study: 91.16% test accuracy">
+            <strong>91.16%</strong>
+            <span>MRI test accuracy</span>
+            <small>7,013 scans · 0.9793 ROC-AUC</small>
+            <span class="proof-hint" aria-hidden="true">Open case study ↗</span>
+          </button>
+          <button class="proof-item" type="button" data-open="mri" aria-label="Open the MRI case study: 49% fewer critical false negatives">
+            <strong>−49%</strong>
+            <span>critical false negatives</span>
+            <small>53 → 27 missed tumours</small>
+            <span class="proof-hint" aria-hidden="true">Open case study ↗</span>
+          </button>
+          <button class="proof-item" type="button" data-open="dropout" aria-label="Open the dropout prediction case study: 85.9% recall">
+            <strong>85.9%</strong>
+            <span>dropout recall</span>
+            <small>244 of 284 at-risk students caught</small>
+            <span class="proof-hint" aria-hidden="true">Open case study ↗</span>
+          </button>
+          <a class="proof-item proof-link" href="#experience" aria-label="View the Bio Farma internship experience">
+            <strong>4.17<span class="proof-denom">/5.00</span></strong>
+            <span>internship evaluation</span>
+            <small>PT Bio Farma · Strategy &amp; Treasury</small>
+            <span class="proof-hint" aria-hidden="true">View experience ↗</span>
+          </a>
+        </div>
       </div>
     </section>
 

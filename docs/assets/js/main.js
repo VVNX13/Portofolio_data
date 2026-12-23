@@ -460,67 +460,76 @@
     if (projects[hashId]) openProject(hashId, false);
   }
 
-  /* ---------- Hero evidence switcher ---------- */
-  const evidenceData = {
-    mri: {
-      src: "assets/img/demo/mri/glioma-overlay.png",
-      alt: "Grad-CAM overlay on a held-out glioma MRI scan from the DenseNet121 classifier.",
-      caption: "Held-out glioma case: Grad-CAM overlay from the 91.16%-accurate DenseNet121. Critical false negatives fell from 53 to 27.",
-      label: "Open MRI case study",
-      project: "mri",
-      tab: "tab-mri",
-    },
-    bi: {
-      src: "assets/img/demo/powerbi/monitoring.png",
-      alt: "Anonymized Power BI SHL portfolio monitoring dashboard with KPI cards, exposure charts, and entity filters.",
-      caption: "Anonymized May 2026 demo: Rp1.59T exposure across 3 fact tables, 4 dimensions, and 31 DAX measures, with validation checks for duplicates and unmatched PKs.",
-      label: "Open Power BI case study",
-      project: "bi",
-      tab: "tab-bi",
-    },
-  };
-  const evidenceButtons = [...document.querySelectorAll(".evidence-tab")];
-  const evidenceImage = document.getElementById("hero-evidence-image");
-  const evidenceCaption = document.getElementById("hero-evidence-caption");
-  const evidenceLink = document.getElementById("hero-evidence-link");
-  const evidencePanel = document.getElementById("hero-evidence-panel");
+  /* ---------- Counter animation for the proof ledger ---------- */
+  const proofNumbers = [...document.querySelectorAll(".proof-item strong")];
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reducedMotion && "IntersectionObserver" in window && proofNumbers.length) {
+    const specs = proofNumbers
+      .map((el) => {
+        const raw = el.textContent.trim();
+        const match = raw.match(/^([−-]?)(\d+(?:\.\d+)?)(.*)$/);
+        if (!match) return null;
+        const [, prefix, numberText, suffix] = match;
+        return {
+          el,
+          prefix,
+          target: parseFloat(numberText),
+          decimals: (numberText.split(".")[1] || "").length,
+          suffix,
+          hasDenom: raw.includes("/"),
+          numNode: null,
+        };
+      })
+      .filter(Boolean);
 
-  const setEvidence = (key, moveFocus = false) => {
-    const item = evidenceData[key];
-    if (!item) return;
-    if (evidenceImage) {
-      evidenceImage.src = item.src;
-      evidenceImage.alt = item.alt;
-    }
-    if (evidenceCaption) evidenceCaption.textContent = item.caption;
-    if (evidenceLink) {
-      evidenceLink.dataset.open = item.project;
-      evidenceLink.innerHTML = `${item.label} <span aria-hidden="true">↗</span>`;
-    }
-    if (evidencePanel) evidencePanel.setAttribute("aria-labelledby", item.tab);
-    evidenceButtons.forEach((button) => {
-      const active = button.dataset.evidence === key;
-      button.classList.toggle("is-active", active);
-      button.setAttribute("aria-selected", String(active));
-      button.tabIndex = active ? 0 : -1;
-      if (active && moveFocus) button.focus();
-    });
-  };
+    const renderCounter = (spec, value) => {
+      const text = spec.prefix + value.toFixed(spec.decimals);
+      if (spec.hasDenom) {
+        if (!spec.numNode) {
+          spec.el.replaceChildren();
+          const num = document.createElement("span");
+          num.className = "count-value";
+          const denom = document.createElement("span");
+          denom.className = "proof-denom";
+          denom.textContent = spec.suffix;
+          spec.el.append(num, denom);
+          spec.numNode = num;
+        }
+        spec.numNode.textContent = text;
+      } else {
+        spec.el.textContent = text + spec.suffix;
+      }
+    };
 
-  evidenceButtons.forEach((button) => {
-    button.addEventListener("click", () => setEvidence(button.dataset.evidence));
-    button.addEventListener("keydown", (event) => {
-      if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
-      event.preventDefault();
-      const index = evidenceButtons.indexOf(button);
-      let next = index;
-      if (event.key === "ArrowRight") next = (index + 1) % evidenceButtons.length;
-      if (event.key === "ArrowLeft") next = (index - 1 + evidenceButtons.length) % evidenceButtons.length;
-      if (event.key === "Home") next = 0;
-      if (event.key === "End") next = evidenceButtons.length - 1;
-      setEvidence(evidenceButtons[next].dataset.evidence, true);
+    const runCounter = (spec) => {
+      const startedAt = performance.now();
+      const duration = 1100;
+      const tick = (now) => {
+        const progress = Math.min(1, (now - startedAt) / 1100);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        renderCounter(spec, spec.target * eased);
+        if (progress < 1) window.requestAnimationFrame(tick);
+        else renderCounter(spec, spec.target);
+      };
+      window.requestAnimationFrame(tick);
+    };
+
+    const counterObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          observer.unobserve(entry.target);
+          window.setTimeout(() => runCounter(entry.target._counterSpec), 260);
+        });
+      },
+      { threshold: 0.35 }
+    );
+
+    specs.forEach((spec) => {
+      spec.el._counterSpec = spec;
+      counterObserver.observe(spec.el);
     });
-  });
+  }
 
   /* ---------- Tagline reveal: one word at a time on a rAF throttle ---------- */
   const tagline = document.querySelector("[data-tagline]");

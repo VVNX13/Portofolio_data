@@ -460,6 +460,126 @@
     if (projects[hashId]) openProject(hashId, false);
   }
 
+  /* ---------- Counter animation for the proof ledger ---------- */
+  const proofNumbers = [...document.querySelectorAll(".proof-item strong")];
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reducedMotion && "IntersectionObserver" in window && proofNumbers.length) {
+    const specs = proofNumbers
+      .map((el) => {
+        const raw = el.textContent.trim();
+        const match = raw.match(/^([−-]?)(\d+(?:\.\d+)?)(.*)$/);
+        if (!match) return null;
+        const [, prefix, numberText, suffix] = match;
+        return {
+          el,
+          prefix,
+          target: parseFloat(numberText),
+          decimals: (numberText.split(".")[1] || "").length,
+          suffix,
+          hasDenom: raw.includes("/"),
+          numNode: null,
+        };
+      })
+      .filter(Boolean);
+
+    const renderCounter = (spec, value) => {
+      const text = spec.prefix + value.toFixed(spec.decimals);
+      if (spec.hasDenom) {
+        if (!spec.numNode) {
+          spec.el.replaceChildren();
+          const num = document.createElement("span");
+          num.className = "count-value";
+          const denom = document.createElement("span");
+          denom.className = "proof-denom";
+          denom.textContent = spec.suffix;
+          spec.el.append(num, denom);
+          spec.numNode = num;
+        }
+        spec.numNode.textContent = text;
+      } else {
+        spec.el.textContent = text + spec.suffix;
+      }
+    };
+
+    const runCounter = (spec) => {
+      const startedAt = performance.now();
+      const duration = 1100;
+      const tick = (now) => {
+        const progress = Math.min(1, (now - startedAt) / duration);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        renderCounter(spec, spec.target * eased);
+        if (progress < 1) window.requestAnimationFrame(tick);
+        else renderCounter(spec, spec.target);
+      };
+      window.requestAnimationFrame(tick);
+    };
+
+    const counterObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          observer.unobserve(entry.target);
+          window.setTimeout(() => runCounter(entry.target._counterSpec), 620);
+        });
+      },
+      { threshold: 0.35 }
+    );
+
+    specs.forEach((spec) => {
+      spec.el._counterSpec = spec;
+      counterObserver.observe(spec.el);
+    });
+  }
+
+  /* ---------- Scroll reveals for sections below the fold ---------- */
+  if (!reducedMotion && "IntersectionObserver" in window) {
+    const revealSelector = [
+      ".section-head",
+      ".strength",
+      ".project-card",
+      ".timeline-item",
+      ".about-copy",
+      ".about-facts",
+      ".cert-card",
+      ".cert-note",
+      ".contact-inner",
+    ].join(", ");
+
+    const markVisible = (el, observer) => {
+      el.classList.add("is-visible");
+      observer.unobserve(el);
+      const delay = parseFloat(el.style.getPropertyValue("--reveal-delay")) || 0;
+      window.setTimeout(() => {
+        el.classList.remove("reveal", "is-visible");
+        el.style.removeProperty("--reveal-delay");
+      }, 900 + delay);
+    };
+
+    const revealObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) markVisible(entry.target, observer);
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -8% 0px" }
+    );
+
+    document.querySelectorAll(revealSelector).forEach((el) => {
+      if (el.getBoundingClientRect().top <= window.innerHeight) return;
+      let delay = 0;
+      if (el.matches(".strength, .timeline-item, .cert-card")) {
+        delay = Math.min([...el.parentElement.children].indexOf(el), 2) * 75;
+      } else if (el.matches(".project-card")) {
+        delay = ([...el.parentElement.children].indexOf(el) % 2) * 80;
+      } else if (el.matches(".about-facts")) {
+        delay = 90;
+      }
+      el.style.setProperty("--reveal-delay", `${delay}ms`);
+      el.classList.add("reveal");
+      revealObserver.observe(el);
+    });
+  }
+
   /* ---------- Tagline reveal: one word at a time on a rAF throttle ---------- */
   const tagline = document.querySelector("[data-tagline]");
   if (tagline) {

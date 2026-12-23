@@ -22,7 +22,7 @@
   <script>document.documentElement.classList.add("js"); if ("scrollRestoration" in history) history.scrollRestoration = "manual";</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
@@ -67,62 +67,32 @@
 
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
-      <div class="container">
-        <svg class="hero-marginalia hero-marginalia-left" viewBox="0 0 180 220" aria-hidden="true">
-          <line x1="18" y1="196" x2="164" y2="196" />
-          <line x1="18" y1="24" x2="18" y2="196" />
-          <path d="M22 178 C46 172 64 154 80 128 S112 86 132 62 S154 44 168 40" pathLength="1" />
-          <path d="M22 190 C58 184 84 162 104 130 S138 78 168 62" pathLength="1" class="muted-line" />
-          <circle cx="80" cy="128" r="3" />
-          <circle cx="132" cy="62" r="3" />
-          <text x="22" y="216">ROC / recall</text>
-        </svg>
-        <svg class="hero-marginalia hero-marginalia-right" viewBox="0 0 200 230" aria-hidden="true">
-          <line x1="18" y1="200" x2="184" y2="200" />
-          <path d="M22 152 L50 136 L78 144 L106 104 L134 116 L162 78 L184 88" pathLength="1" />
-          <path d="M22 166 L50 158 L78 160 L106 132 L134 140 L162 112 L184 118" pathLength="1" class="muted-line" />
-          <path d="M22 136 L50 118 L78 126 L106 84 L134 94 L162 54 L184 64" pathLength="1" class="muted-line" />
-          <circle cx="162" cy="78" r="3" />
-          <line x1="162" y1="78" x2="162" y2="200" class="muted-line" />
-          <text x="22" y="222">forecast / interval</text>
-        </svg>
-
-        <div class="hero-center">
-          <h1 id="hero-title"><span class="hero-line">I build models</span><br><span class="hero-line">that <span class="hero-accent">hold up.</span></span></h1>
-          <p class="hero-lead">I'm <strong>Devano Bentara Wadja Medho</strong>, an Information Systems senior at Telkom University and a BNSP-certified Associate Data Scientist. I work across computer vision, forecasting, and business intelligence, and I show the numbers behind the work.</p>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1 id="hero-title">I make messy<br>data <span class="hero-accent">hold up.</span></h1>
+          <p class="hero-lead">I'm <strong>Devano Bentara Wadja Medho</strong>, an Information Systems senior at Telkom University and a BNSP-certified Associate Data Scientist. I work across computer vision, forecasting, and business intelligence, and I show the evidence behind the result.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#work">See selected work <span aria-hidden="true">↓</span></a>
+            <a class="btn btn-primary" href="#work">Read the work <span aria-hidden="true">↓</span></a>
             <a class="btn btn-ghost" href="assets/docs/Devano_Bentara_CV.pdf" target="_blank" rel="noreferrer">Download CV <span aria-hidden="true">↗</span></a>
           </div>
-          <p class="hero-status"><span class="status-dot" aria-hidden="true"></span> Currently teaching Data Warehouse &amp; BI at Telkom University <span class="status-sep" aria-hidden="true">/</span> Open to data science internships</p>
+          <p class="hero-status"><span class="status-dot" aria-hidden="true"></span><span class="status-copy"><span>Teaching Data Warehouse &amp; BI at Telkom University</span><span>Open to data science internships · Jan to Jun 2027</span></span></p>
         </div>
 
-        <div class="proof-strip" aria-label="Selected evidence: open a case study">
-          <button class="proof-item" type="button" data-open="mri" aria-label="Open the MRI case study: 91.16% test accuracy">
-            <strong>91.16%</strong>
-            <span>MRI test accuracy</span>
-            <small>7,013 scans · 0.9793 ROC-AUC</small>
-            <span class="proof-hint" aria-hidden="true">Open case study ↗</span>
-          </button>
-          <button class="proof-item" type="button" data-open="mri" aria-label="Open the MRI case study: 49% fewer critical false negatives">
-            <strong>−49%</strong>
-            <span>critical false negatives</span>
-            <small>53 → 27 missed tumours</small>
-            <span class="proof-hint" aria-hidden="true">Open case study ↗</span>
-          </button>
-          <button class="proof-item" type="button" data-open="dropout" aria-label="Open the dropout prediction case study: 85.9% recall">
-            <strong>85.9%</strong>
-            <span>dropout recall</span>
-            <small>244 of 284 at-risk students caught</small>
-            <span class="proof-hint" aria-hidden="true">Open case study ↗</span>
-          </button>
-          <a class="proof-item proof-link" href="#experience" aria-label="View the Bio Farma internship experience">
-            <strong>4.17<span class="proof-denom">/5.00</span></strong>
-            <span>internship evaluation</span>
-            <small>PT Bio Farma · Strategy &amp; Treasury</small>
-            <span class="proof-hint" aria-hidden="true">View experience ↗</span>
-          </a>
-        </div>
+        <figure class="hero-figure" aria-label="Selected evidence">
+          <div class="hero-figure-frame">
+            <img id="hero-evidence-image" src="assets/img/demo/mri/glioma-overlay.png" alt="Grad-CAM overlay on a held-out glioma MRI scan from the DenseNet121 classifier." width="636" height="632">
+          </div>
+          <div class="hero-figure-meta">
+            <div class="evidence-tabs" role="tablist" aria-label="Selected evidence">
+              <button class="evidence-tab is-active" type="button" role="tab" id="tab-mri" aria-selected="true" aria-controls="hero-evidence-panel" data-evidence="mri">MRI · Grad-CAM</button>
+              <button class="evidence-tab" type="button" role="tab" id="tab-bi" aria-selected="false" aria-controls="hero-evidence-panel" data-evidence="bi" tabindex="-1">Power BI · SHL</button>
+            </div>
+            <div id="hero-evidence-panel" role="tabpanel" aria-labelledby="tab-mri">
+              <p class="hero-evidence-caption" id="hero-evidence-caption" aria-live="polite">Held-out glioma case: Grad-CAM overlay from the 91.16%-accurate DenseNet121. Critical false negatives fell from 53 to 27.</p>
+              <button class="text-link" type="button" data-open="mri" id="hero-evidence-link">Open MRI case study <span aria-hidden="true">↗</span></button>
+            </div>
+          </div>
+        </figure>
       </div>
     </section>
 
@@ -133,36 +103,38 @@
           <p>Three areas where the work is already real, and the evaluation is part of the story.</p>
         </div>
 
-        <div class="strength-grid">
-          <article class="strength">
-            <svg class="strength-icon" viewBox="0 0 32 32" aria-hidden="true">
-              <path d="M2.5 16s5-8 13.5-8 13.5 8 13.5 8-5 8-13.5 8S2.5 16 2.5 16Z"/>
-              <circle cx="16" cy="16" r="3.5"/>
-            </svg>
-            <h3>Computer vision</h3>
-            <p>I train and evaluate image models end to end. On a 7,013-scan MRI benchmark, a two-stage DenseNet121 reached 91.16% accuracy and cut critical false negatives by 49%; the cost against a lighter CNN is measured, not hidden.</p>
-            <button class="arrow-link" type="button" data-open="mri">Open the MRI case study <span aria-hidden="true">↗</span></button>
+        <div class="strength-list">
+          <article class="strength-row">
+            <div class="strength-head">
+              <h3>Computer vision</h3>
+              <p class="strength-stat"><strong>91.16%</strong> test accuracy</p>
+            </div>
+            <div class="strength-body">
+              <p>I train and evaluate image models end to end. On a 7,013-scan MRI benchmark, a two-stage DenseNet121 reached 91.16% accuracy and cut critical false negatives by 49%; the cost against a lighter CNN is measured, not hidden.</p>
+              <button class="arrow-link" type="button" data-open="mri">Open the MRI case study <span aria-hidden="true">↗</span></button>
+            </div>
           </article>
 
-          <article class="strength">
-            <svg class="strength-icon" viewBox="0 0 32 32" aria-hidden="true">
-              <path d="M4 25V7M4 25h24"/>
-              <path d="M8 20l6-6 4 3 7-9"/>
-            </svg>
-            <h3>Forecasting</h3>
-            <p>I keep time-series evaluation honest with chronological splits, expanding-window validation, and a naive baseline. My thesis compares ARIMA, Prophet, and XGBoost on 1,539 days of shareholder-loan exposure.</p>
-            <button class="arrow-link" type="button" data-open="shl">Open the forecasting case study <span aria-hidden="true">↗</span></button>
+          <article class="strength-row">
+            <div class="strength-head">
+              <h3>Forecasting</h3>
+              <p class="strength-stat"><strong>1,539</strong> daily observations</p>
+            </div>
+            <div class="strength-body">
+              <p>I keep time-series evaluation honest with chronological splits, expanding-window validation, and a naive baseline. My thesis compares ARIMA, Prophet, and XGBoost on 1,539 days of shareholder-loan exposure.</p>
+              <button class="arrow-link" type="button" data-open="shl">Open the forecasting case study <span aria-hidden="true">↗</span></button>
+            </div>
           </article>
 
-          <article class="strength">
-            <svg class="strength-icon" viewBox="0 0 32 32" aria-hidden="true">
-              <ellipse cx="16" cy="8" rx="10" ry="4"/>
-              <path d="M6 8v8c0 2.2 4.5 4 10 4s10-1.8 10-4V8"/>
-              <path d="M6 16v8c0 2.2 4.5 4 10 4s10-1.8 10-4v-8"/>
-            </svg>
-            <h3>Data warehouse &amp; BI</h3>
-            <p>I make the data layer usable. At Bio Farma I reconciled 39 Excel worksheets and 32 loan agreements into one source of truth; in project work I built a multi-fact Power BI model with 31 DAX measures and validation checks for portfolio monitoring.</p>
-            <button class="arrow-link" type="button" data-open="bi">Open the BI case study <span aria-hidden="true">↗</span></button>
+          <article class="strength-row">
+            <div class="strength-head">
+              <h3>Data warehouse &amp; BI</h3>
+              <p class="strength-stat"><strong>31</strong> DAX measures</p>
+            </div>
+            <div class="strength-body">
+              <p>I make the data layer usable. At Bio Farma I reconciled 39 Excel worksheets and 32 loan agreements into one source of truth; in project work I built a multi-fact Power BI model with 31 DAX measures and validation checks for portfolio monitoring.</p>
+              <button class="arrow-link" type="button" data-open="bi">Open the BI case study <span aria-hidden="true">↗</span></button>
+            </div>
           </article>
         </div>
       </div>
@@ -170,7 +142,9 @@
 
     <section class="tagline-section" aria-labelledby="tagline-title">
       <div class="container">
-        <h2 class="tagline-reveal" id="tagline-title" data-tagline>A model is only useful when someone can trust the number behind it.</h2>
+        <h2 class="tagline-reveal" id="tagline-title" data-tagline>The model comes later. First, someone has to decide which of 39 worksheets is the source of truth.</h2>
+        <p class="tagline-credit">Bio Farma · Strategy &amp; Treasury · 2026</p>
+        <button class="text-link tagline-link" type="button" data-open="bi">Read the BI case study <span aria-hidden="true">↗</span></button>
       </div>
     </section>
 
@@ -194,7 +168,7 @@
         <div class="project-grid" id="project-grid">
           <article class="project-card" data-category="dl" data-project="mri">
             <div class="project-cover">
-              <img src="assets/img/cover-mri.svg" alt="Brain tumour MRI classification project cover — 91.16% test accuracy" width="1200" height="720">
+              <img class="cover-real" src="assets/img/demo/mri/glioma-overlay.png" alt="Grad-CAM overlay on a held-out glioma MRI scan from the DenseNet121 classifier." width="636" height="632">
             </div>
             <div class="project-body">
               <div class="project-meta"><span>Deep learning · Computer vision</span><span>2026</span></div>
@@ -329,7 +303,7 @@
 
           <article class="project-card" data-category="analytics" data-project="bi">
             <div class="project-cover">
-              <img src="assets/img/cover-bi.svg" alt="Power BI SHL portfolio monitoring dashboard cover — Rp1.59T total exposure" width="1200" height="720" loading="lazy">
+              <img class="cover-real" src="assets/img/demo/powerbi/monitoring.png" alt="Anonymized Power BI SHL portfolio monitoring dashboard with KPI cards, exposure charts, and entity filters." width="1600" height="1331" loading="lazy">
             </div>
             <div class="project-body">
               <div class="project-meta"><span>Power BI · Portfolio monitoring</span><span>2026</span></div>
@@ -445,24 +419,24 @@
           <p>Reviewed outside my own projects: a BNSP competency assessment, a data analytics certification, and an English proficiency score.</p>
         </div>
 
-        <div class="cred-grid">
-          <a class="cert-card" href="https://drive.google.com/file/d/1S1wsJaRZRgsRcIVkRq1XXkxY4to3KgoW/view" target="_blank" rel="noreferrer">
-            <div class="cert-top"><span class="cert-mark">BNSP</span><span class="cert-arrow" aria-hidden="true">↗</span></div>
-            <h3>Associate Data Scientist</h3>
-            <p>Ilmuwan Data Madya · LSP Informatika</p>
-            <div class="cert-meta"><span>2026</span><span class="cert-status">KOMPETEN</span></div>
+        <div class="cred-list">
+          <a class="cred-row" href="https://drive.google.com/file/d/1S1wsJaRZRgsRcIVkRq1XXkxY4to3KgoW/view" target="_blank" rel="noreferrer">
+            <span class="cred-issuer">BNSP</span>
+            <span class="cred-main"><strong>Associate Data Scientist</strong><small>Ilmuwan Data Madya · LSP Informatika</small></span>
+            <span class="cred-meta">2026 · KOMPETEN</span>
+            <span class="cred-arrow" aria-hidden="true">↗</span>
           </a>
-          <a class="cert-card" href="https://drive.google.com/file/d/1bf5x-nOIzOjVNBb1lHYPTu-KBQUVzZRG/view" target="_blank" rel="noreferrer">
-            <div class="cert-top"><span class="cert-mark">DataCamp</span><span class="cert-arrow" aria-hidden="true">↗</span></div>
-            <h3>Associate Data Analyst</h3>
-            <p>DataCamp certification · credential ID DAA0014448204976</p>
-            <div class="cert-meta"><span>Nov 2025</span></div>
+          <a class="cred-row" href="https://drive.google.com/file/d/1bf5x-nOIzOjVNBb1lHYPTu-KBQUVzZRG/view" target="_blank" rel="noreferrer">
+            <span class="cred-issuer">DataCamp</span>
+            <span class="cred-main"><strong>Associate Data Analyst</strong><small>DataCamp certification · credential ID DAA0014448204976</small></span>
+            <span class="cred-meta">Nov 2025</span>
+            <span class="cred-arrow" aria-hidden="true">↗</span>
           </a>
-          <a class="cert-card" href="https://drive.google.com/file/d/1F5Uw3bAPXVYGtyj0xZZrGBpLxuHSWxdd/view" target="_blank" rel="noreferrer">
-            <div class="cert-top"><span class="cert-mark">EPrT</span><span class="cert-arrow" aria-hidden="true">↗</span></div>
-            <h3>English Proficiency</h3>
-            <p>Telkom University Language Center · score 540</p>
-            <div class="cert-meta"><span>Nov 2026</span><span class="cert-status">Valid to 2028</span></div>
+          <a class="cred-row" href="https://drive.google.com/file/d/1F5Uw3bAPXVYGtyj0xZZrGBpLxuHSWxdd/view" target="_blank" rel="noreferrer">
+            <span class="cred-issuer">EPrT</span>
+            <span class="cred-main"><strong>English Proficiency</strong><small>Telkom University Language Center · score 540</small></span>
+            <span class="cred-meta">Nov 2026 · Valid to 2028</span>
+            <span class="cred-arrow" aria-hidden="true">↗</span>
           </a>
         </div>
 

@@ -119,7 +119,7 @@
     mri: {
       title: "Brain Tumour MRI Classification",
       category: "Deep learning · Computer vision · 2026",
-      cover: "assets/img/cover-mri.svg",
+      cover: "assets/img/demo/mri/glioma-overlay.png",
       summary:
         "A four-class MRI classifier comparing a from-scratch CNN with a two-stage DenseNet121 — audited for leakage, explained with Grad-CAM, and wrapped in a live NiceGUI evaluation dashboard.",
       stats: [
@@ -313,7 +313,7 @@
     bi: {
       title: "SHL Portfolio Monitoring Dashboard — Power BI",
       category: "Power BI · Data modeling · 2026",
-      cover: "assets/img/cover-bi.svg",
+      cover: "assets/img/demo/powerbi/monitoring.png",
       summary:
         "A Power BI dashboard for an anonymized shareholder-loan portfolio, built on a multi-fact constellation model: 3 fact tables, 4 dimensions, 31 DAX measures, two report pages, and validation checks.",
       stats: [
@@ -460,125 +460,67 @@
     if (projects[hashId]) openProject(hashId, false);
   }
 
-  /* ---------- Counter animation for the proof ledger ---------- */
-  const proofNumbers = [...document.querySelectorAll(".proof-item strong")];
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (!reducedMotion && "IntersectionObserver" in window && proofNumbers.length) {
-    const specs = proofNumbers
-      .map((el) => {
-        const raw = el.textContent.trim();
-        const match = raw.match(/^([−-]?)(\d+(?:\.\d+)?)(.*)$/);
-        if (!match) return null;
-        const [, prefix, numberText, suffix] = match;
-        return {
-          el,
-          prefix,
-          target: parseFloat(numberText),
-          decimals: (numberText.split(".")[1] || "").length,
-          suffix,
-          hasDenom: raw.includes("/"),
-          numNode: null,
-        };
-      })
-      .filter(Boolean);
+  /* ---------- Hero evidence switcher ---------- */
+  const evidenceData = {
+    mri: {
+      src: "assets/img/demo/mri/glioma-overlay.png",
+      alt: "Grad-CAM overlay on a held-out glioma MRI scan from the DenseNet121 classifier.",
+      caption: "Held-out glioma case: Grad-CAM overlay from the 91.16%-accurate DenseNet121. Critical false negatives fell from 53 to 27.",
+      label: "Open MRI case study",
+      project: "mri",
+      tab: "tab-mri",
+    },
+    bi: {
+      src: "assets/img/demo/powerbi/monitoring.png",
+      alt: "Anonymized Power BI SHL portfolio monitoring dashboard with KPI cards, exposure charts, and entity filters.",
+      caption: "Anonymized May 2026 demo: Rp1.59T exposure across 3 fact tables, 4 dimensions, and 31 DAX measures, with validation checks for duplicates and unmatched PKs.",
+      label: "Open Power BI case study",
+      project: "bi",
+      tab: "tab-bi",
+    },
+  };
+  const evidenceButtons = [...document.querySelectorAll(".evidence-tab")];
+  const evidenceImage = document.getElementById("hero-evidence-image");
+  const evidenceCaption = document.getElementById("hero-evidence-caption");
+  const evidenceLink = document.getElementById("hero-evidence-link");
+  const evidencePanel = document.getElementById("hero-evidence-panel");
 
-    const renderCounter = (spec, value) => {
-      const text = spec.prefix + value.toFixed(spec.decimals);
-      if (spec.hasDenom) {
-        if (!spec.numNode) {
-          spec.el.replaceChildren();
-          const num = document.createElement("span");
-          num.className = "count-value";
-          const denom = document.createElement("span");
-          denom.className = "proof-denom";
-          denom.textContent = spec.suffix;
-          spec.el.append(num, denom);
-          spec.numNode = num;
-        }
-        spec.numNode.textContent = text;
-      } else {
-        spec.el.textContent = text + spec.suffix;
-      }
-    };
-
-    const runCounter = (spec) => {
-      const startedAt = performance.now();
-      const duration = 1100;
-      const tick = (now) => {
-        const progress = Math.min(1, (now - startedAt) / duration);
-        const eased = 1 - Math.pow(1 - progress, 3);
-        renderCounter(spec, spec.target * eased);
-        if (progress < 1) window.requestAnimationFrame(tick);
-        else renderCounter(spec, spec.target);
-      };
-      window.requestAnimationFrame(tick);
-    };
-
-    const counterObserver = new IntersectionObserver(
-      (entries, observer) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          observer.unobserve(entry.target);
-          window.setTimeout(() => runCounter(entry.target._counterSpec), 620);
-        });
-      },
-      { threshold: 0.35 }
-    );
-
-    specs.forEach((spec) => {
-      spec.el._counterSpec = spec;
-      counterObserver.observe(spec.el);
+  const setEvidence = (key, moveFocus = false) => {
+    const item = evidenceData[key];
+    if (!item) return;
+    if (evidenceImage) {
+      evidenceImage.src = item.src;
+      evidenceImage.alt = item.alt;
+    }
+    if (evidenceCaption) evidenceCaption.textContent = item.caption;
+    if (evidenceLink) {
+      evidenceLink.dataset.open = item.project;
+      evidenceLink.innerHTML = `${item.label} <span aria-hidden="true">↗</span>`;
+    }
+    if (evidencePanel) evidencePanel.setAttribute("aria-labelledby", item.tab);
+    evidenceButtons.forEach((button) => {
+      const active = button.dataset.evidence === key;
+      button.classList.toggle("is-active", active);
+      button.setAttribute("aria-selected", String(active));
+      button.tabIndex = active ? 0 : -1;
+      if (active && moveFocus) button.focus();
     });
-  }
+  };
 
-  /* ---------- Scroll reveals for sections below the fold ---------- */
-  if (!reducedMotion && "IntersectionObserver" in window) {
-    const revealSelector = [
-      ".section-head",
-      ".strength",
-      ".project-card",
-      ".timeline-item",
-      ".about-copy",
-      ".about-facts",
-      ".cert-card",
-      ".cert-note",
-      ".contact-inner",
-    ].join(", ");
-
-    const markVisible = (el, observer) => {
-      el.classList.add("is-visible");
-      observer.unobserve(el);
-      const delay = parseFloat(el.style.getPropertyValue("--reveal-delay")) || 0;
-      window.setTimeout(() => {
-        el.classList.remove("reveal", "is-visible");
-        el.style.removeProperty("--reveal-delay");
-      }, 900 + delay);
-    };
-
-    const revealObserver = new IntersectionObserver(
-      (entries, observer) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) markVisible(entry.target, observer);
-        });
-      },
-      { threshold: 0.12, rootMargin: "0px 0px -8% 0px" }
-    );
-
-    document.querySelectorAll(revealSelector).forEach((el) => {
-      if (el.getBoundingClientRect().top <= window.innerHeight) return;
-      let delay = 0;
-      if (el.matches(".strength, .timeline-item, .cert-card")) {
-        delay = Math.min([...el.parentElement.children].indexOf(el), 2) * 75;
-      } else if (el.matches(".project-card")) {
-        delay = ([...el.parentElement.children].indexOf(el) % 2) * 80;
-      } else if (el.matches(".about-facts")) {
-        delay = 90;
-      }
-      el.style.setProperty("--reveal-delay", `${delay}ms`);
-      el.classList.add("reveal");
-      revealObserver.observe(el);
+  evidenceButtons.forEach((button) => {
+    button.addEventListener("click", () => setEvidence(button.dataset.evidence));
+    button.addEventListener("keydown", (event) => {
+      if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+      event.preventDefault();
+      const index = evidenceButtons.indexOf(button);
+      let next = index;
+      if (event.key === "ArrowRight") next = (index + 1) % evidenceButtons.length;
+      if (event.key === "ArrowLeft") next = (index - 1 + evidenceButtons.length) % evidenceButtons.length;
+      if (event.key === "Home") next = 0;
+      if (event.key === "End") next = evidenceButtons.length - 1;
+      setEvidence(evidenceButtons[next].dataset.evidence, true);
     });
-  }
+  });
 
   /* ---------- Tagline reveal: one word at a time on a rAF throttle ---------- */
   const tagline = document.querySelector("[data-tagline]");

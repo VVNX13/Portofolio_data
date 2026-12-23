@@ -10,11 +10,19 @@
   <meta property="og:description" content="Computer vision, forecasting, and BI work with evaluated results and transparent trade-offs.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://vvnx13.github.io/Portofolio_data/">
+  <meta property="og:image" content="https://vvnx13.github.io/Portofolio_data/assets/img/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Devano Bentara Wadja Medho — data science portfolio, 91.16% MRI accuracy, 85.9% dropout recall, 4.17/5.00 internship evaluation.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Devano Bentara Wadja Medho — Data Science Portfolio">
+  <meta name="twitter:description" content="Computer vision, forecasting, and BI work with evaluated results and transparent trade-offs.">
+  <meta name="twitter:image" content="https://vvnx13.github.io/Portofolio_data/assets/img/og-card.png">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <script>if ("scrollRestoration" in history) history.scrollRestoration = "manual";</script>
+  <script>document.documentElement.classList.add("js"); if ("scrollRestoration" in history) history.scrollRestoration = "manual";</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
@@ -34,6 +42,10 @@
         <a href="#experience">Experience</a>
         <a href="#credentials">Credentials</a>
         <a href="#contact">Contact</a>
+        <div class="nav-mobile-meta">
+          <p>Open to data science internships. Jakarta hybrid, January to June 2027.</p>
+          <a href="mailto:devanobentara@gmail.com">devanobentara@gmail.com <span aria-hidden="true">↗</span></a>
+        </div>
       </nav>
 
       <div class="header-actions">
@@ -56,8 +68,27 @@
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
       <div class="container">
+        <svg class="hero-marginalia hero-marginalia-left" viewBox="0 0 180 220" aria-hidden="true">
+          <line x1="18" y1="196" x2="164" y2="196" />
+          <line x1="18" y1="24" x2="18" y2="196" />
+          <path d="M22 178 C46 172 64 154 80 128 S112 86 132 62 S154 44 168 40" pathLength="1" />
+          <path d="M22 190 C58 184 84 162 104 130 S138 78 168 62" pathLength="1" class="muted-line" />
+          <circle cx="80" cy="128" r="3" />
+          <circle cx="132" cy="62" r="3" />
+          <text x="22" y="216">ROC / recall</text>
+        </svg>
+        <svg class="hero-marginalia hero-marginalia-right" viewBox="0 0 200 230" aria-hidden="true">
+          <line x1="18" y1="200" x2="184" y2="200" />
+          <path d="M22 152 L50 136 L78 144 L106 104 L134 116 L162 78 L184 88" pathLength="1" />
+          <path d="M22 166 L50 158 L78 160 L106 132 L134 140 L162 112 L184 118" pathLength="1" class="muted-line" />
+          <path d="M22 136 L50 118 L78 126 L106 84 L134 94 L162 54 L184 64" pathLength="1" class="muted-line" />
+          <circle cx="162" cy="78" r="3" />
+          <line x1="162" y1="78" x2="162" y2="200" class="muted-line" />
+          <text x="22" y="222">forecast / interval</text>
+        </svg>
+
         <div class="hero-center">
-          <h1 id="hero-title">I build models<br>that <em>hold up.</em></h1>
+          <h1 id="hero-title"><span class="hero-line">I build models</span><br><span class="hero-line">that <span class="hero-accent">hold up.</span></span></h1>
           <p class="hero-lead">I'm <strong>Devano Bentara Wadja Medho</strong>, an Information Systems senior at Telkom University and a BNSP-certified Associate Data Scientist. I work across computer vision, forecasting, and business intelligence, and I show the numbers behind the work.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#work">See selected work <span aria-hidden="true">↓</span></a>
@@ -66,27 +97,31 @@
           <p class="hero-status"><span class="status-dot" aria-hidden="true"></span> Currently teaching Data Warehouse &amp; BI at Telkom University <span class="status-sep" aria-hidden="true">/</span> Open to data science internships</p>
         </div>
 
-        <div class="proof-strip" aria-label="Selected evidence">
-          <div class="proof-item">
+        <div class="proof-strip" aria-label="Selected evidence: open a case study">
+          <button class="proof-item" type="button" data-open="mri" aria-label="Open the MRI case study: 91.16% test accuracy">
             <strong>91.16%</strong>
             <span>MRI test accuracy</span>
             <small>7,013 scans · 0.9793 ROC-AUC</small>
-          </div>
-          <div class="proof-item">
+            <span class="proof-hint" aria-hidden="true">Open case study ↗</span>
+          </button>
+          <button class="proof-item" type="button" data-open="mri" aria-label="Open the MRI case study: 49% fewer critical false negatives">
             <strong>−49%</strong>
             <span>critical false negatives</span>
             <small>53 → 27 missed tumours</small>
-          </div>
-          <div class="proof-item">
+            <span class="proof-hint" aria-hidden="true">Open case study ↗</span>
+          </button>
+          <button class="proof-item" type="button" data-open="dropout" aria-label="Open the dropout prediction case study: 85.9% recall">
             <strong>85.9%</strong>
             <span>dropout recall</span>
             <small>244 of 284 at-risk students caught</small>
-          </div>
-          <div class="proof-item">
+            <span class="proof-hint" aria-hidden="true">Open case study ↗</span>
+          </button>
+          <a class="proof-item proof-link" href="#experience" aria-label="View the Bio Farma internship experience">
             <strong>4.17<span class="proof-denom">/5.00</span></strong>
             <span>internship evaluation</span>
             <small>PT Bio Farma · Strategy &amp; Treasury</small>
-          </div>
+            <span class="proof-hint" aria-hidden="true">View experience ↗</span>
+          </a>
         </div>
       </div>
     </section>
@@ -130,6 +165,12 @@
             <button class="arrow-link" type="button" data-open="bi">Open the BI case study <span aria-hidden="true">↗</span></button>
           </article>
         </div>
+      </div>
+    </section>
+
+    <section class="tagline-section" aria-labelledby="tagline-title">
+      <div class="container">
+        <h2 class="tagline-reveal" id="tagline-title" data-tagline>A model is only useful when someone can trust the number behind it.</h2>
       </div>
     </section>
 

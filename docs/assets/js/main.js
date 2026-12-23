@@ -460,4 +460,59 @@
     if (projects[hashId]) openProject(hashId, false);
   }
 
+  /* ---------- Tagline reveal: one word at a time on a rAF throttle ---------- */
+  const tagline = document.querySelector("[data-tagline]");
+  if (tagline) {
+    const copy = tagline.textContent.trim();
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduceMotion || !("requestAnimationFrame" in window)) {
+      tagline.textContent = copy;
+    } else {
+      const words = copy.split(/\s+/);
+      tagline.textContent = "";
+      words.forEach((word, index) => {
+        const span = document.createElement("span");
+        span.className = "tagline-word";
+        span.textContent = word;
+        tagline.append(span);
+        if (index < words.length - 1) tagline.append(document.createTextNode(" "));
+      });
+
+      const wordEls = [...tagline.querySelectorAll(".tagline-word")];
+      let nextWord = 0;
+      let scheduled = false;
+      let timer = 0;
+
+      const finishTagline = () => {
+        window.removeEventListener("scroll", queueTagline);
+        window.removeEventListener("resize", queueTagline);
+      };
+
+      const revealTagline = () => {
+        scheduled = false;
+        const triggerLine = window.innerHeight * 0.72;
+        if (nextWord < wordEls.length && wordEls[nextWord].getBoundingClientRect().top <= triggerLine) {
+          wordEls[nextWord].classList.add("is-lit");
+          nextWord += 1;
+          if (nextWord < wordEls.length) {
+            window.clearTimeout(timer);
+            timer = window.setTimeout(queueTagline, 55);
+          } else {
+            finishTagline();
+          }
+        }
+      };
+
+      const queueTagline = () => {
+        if (scheduled || nextWord >= wordEls.length) return;
+        scheduled = true;
+        window.requestAnimationFrame(revealTagline);
+      };
+
+      window.addEventListener("scroll", queueTagline, { passive: true });
+      window.addEventListener("resize", queueTagline);
+      queueTagline();
+    }
+  }
+
 })();

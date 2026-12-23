@@ -2400,10 +2400,6 @@ button { border-radius: 0; }
   object-fit: cover;
   transition: transform 0.55s var(--ease);
 }
-.project-cover img.cover-real {
-  object-fit: contain;
-  background: #0d1f19;
-}
 .project-card:hover .project-cover img { transform: scale(1.025); }
 .project-cover::after {
   bottom: 12px;

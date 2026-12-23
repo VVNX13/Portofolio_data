@@ -119,7 +119,7 @@
     mri: {
       title: "Brain Tumour MRI Classification",
       category: "Deep learning · Computer vision · 2026",
-      cover: "assets/img/demo/mri/glioma-overlay.png",
+      cover: "assets/img/cover-mri.svg",
       summary:
         "A four-class MRI classifier comparing a from-scratch CNN with a two-stage DenseNet121 — audited for leakage, explained with Grad-CAM, and wrapped in a live NiceGUI evaluation dashboard.",
       stats: [
@@ -313,7 +313,7 @@
     bi: {
       title: "SHL Portfolio Monitoring Dashboard — Power BI",
       category: "Power BI · Data modeling · 2026",
-      cover: "assets/img/demo/powerbi/monitoring.png",
+      cover: "assets/img/cover-bi.svg",
       summary:
         "A Power BI dashboard for an anonymized shareholder-loan portfolio, built on a multi-fact constellation model: 3 fact tables, 4 dimensions, 31 DAX measures, two report pages, and validation checks.",
       stats: [
